@@ -1,0 +1,16 @@
+numpy==2.3.5
+scipy==1.16.3
+pandas==2.3.3
+scikit-learn==1.7.2
+imbalanced-learn==0.14.0
+Boruta==0.4.3
+torch==2.16.0
+optuna==5.1.0
+xgboost==3.5.0
+lightgbm==4.7.0
+catboost==1.2.10
+matplotlib==3.10.6
+shap==0.54.1
+PyYAML==6.0.3
+pytest==8.4.2
+pillow==12.0.0

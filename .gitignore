@@ -1,0 +1,11 @@
+STUDY_NOTES.md
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+*.log
+catboost_info/
+.ruff_cache/
+data/raw/
+

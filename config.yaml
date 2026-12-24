@@ -1,0 +1,16 @@
+random_seed: 42
+cv:
+  outer_splits: 5
+  inner_splits: 3
+  bootstrap_n: 1000
+preprocessing:
+  max_missing_rate: 0.50
+  zero_var_threshold: 1.0e-12
+  corr_threshold: 0.95
+  top_k_features: 40
+trials: 12
+mlp:
+  epochs: 24
+  alpha: 0.8
+ratios: [5, 10]
+workers: 5
