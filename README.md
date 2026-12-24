@@ -50,7 +50,7 @@ flowchart TD
 
     subgraph OuterTrain [Strictly Isolated Outer Training Fold]
         direction TB
-        C[Cleaning: Missing >50%, Var ≤1e-12, |r| >0.95] --> D[3-Fold Inner Optuna TPE<br/>12 trials × 6 models = 360 trials]
+        C[Cleaning: Missing >50%, Var ≤1e-12, abs(r) >0.95] --> D[3-Fold Inner Optuna TPE<br/>12 trials × 6 models = 360 trials]
         D --> E[Refit 6 Tuned Models]
         C --> F[Cross-Fit 4 Fixed Bases<br/>L2, XGB, LGB, Cat]
         F --> G[Cross-Fit Logistic Stack + Platt Scaling]
