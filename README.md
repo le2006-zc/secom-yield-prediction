@@ -45,28 +45,28 @@ Source: Michael McCann and Adrian Johnston, [SECOM, UCI Machine Learning Reposit
 
 ```mermaid
 flowchart TD
-    A[UCI SECOM Data & Labels<br/>1,567 × 590 • 6.64% Fail] --> B[5-Fold Stratified Outer CV]
-    A --> M[Chronological Holdout<br/>Last 314 Wafers]
+    A["UCI SECOM Data and Labels (1,567 x 590, 6.64% Fail)"] --> B["5-Fold Stratified Outer CV"]
+    A --> M["Chronological Holdout (Last 314 Wafers)"]
 
-    subgraph OuterTrain [Strictly Isolated Outer Training Fold]
+    subgraph OuterTrain["Strictly Isolated Outer Training Fold"]
         direction TB
-        C[Cleaning: Missing >50%, Var ≤1e-12, abs(r) >0.95] --> D[3-Fold Inner Optuna TPE<br/>12 trials × 6 models = 360 trials]
-        D --> E[Refit 6 Tuned Models]
-        C --> F[Cross-Fit 4 Fixed Bases<br/>L2, XGB, LGB, Cat]
-        F --> G[Cross-Fit Logistic Stack + Platt Scaling]
-        G --> H[Cross-Fit Inner PR Policy Search]
+        C["Cleaning: Missing > 50%, Var <= 1e-12, abs(r) > 0.95"] --> D["3-Fold Inner Optuna TPE (360 trials)"]
+        D --> E["Refit 6 Tuned Models"]
+        C --> F["Cross-Fit 4 Fixed Bases (L2, XGB, LGB, Cat)"]
+        F --> G["Cross-Fit Logistic Stack + Platt Scaling"]
+        G --> H["Cross-Fit Inner PR Policy Search"]
     end
 
     B --> OuterTrain
-    B --> T[Sealed Outer Test Fold]
+    B --> T["Sealed Outer Test Fold"]
 
-    E --> J[Out-of-Fold Evaluation]
+    E --> J["Out-of-Fold Evaluation"]
     H --> J
     T --> J
 
-    J --> K[Paired Bootstrap 95% CI & Fab Cost]
-    J --> L[Held-Out XGBoost TreeSHAP & FDC Windows]
-    J --> S[Multivariate SPC Baseline: PCA-T² & SPE/Q]
+    J --> K["Paired Bootstrap 95% CI and Fab Cost"]
+    J --> L["Held-Out XGBoost TreeSHAP and FDC Windows"]
+    J --> S["Multivariate SPC Baseline (PCA-T2 and SPE/Q)"]
 ```
 
 <details>
